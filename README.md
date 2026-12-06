@@ -29,6 +29,7 @@ This repo holds two things:
 | `APP_BASE_URL` | the hub's address; every game's `APP_BASE_URL` points here too |
 | `F1_ZONE_URL`, `PLAYOFFS_ZONE_URL` | where each game is deployed, per environment (unset = not routed) |
 | `NEXT_PUBLIC_GAMES_ON_HUB` | games served under the hub in this environment, e.g. `f1,playoffs` |
+| `F1_ZONE_BYPASS`, `PLAYOFFS_ZONE_BYPASS` | Preview only: that game project's Vercel "Protection Bypass for Automation" secret, so the hub can reach its protected previews |
 
 Locally: hub on `:3000`, ampf1 on `:3001`, playoff-fantasy on `:3002`, all on dev databases.
 
