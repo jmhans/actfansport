@@ -28,6 +28,7 @@ This repo holds two things:
 | `AUTH0_SECRET` | **must be identical in every app**: they all read the one session cookie |
 | `APP_BASE_URL` | the hub's address; every game's `APP_BASE_URL` points here too |
 | `F1_ZONE_URL`, `PLAYOFFS_ZONE_URL` | where each game is deployed, per environment (unset = not routed) |
+| `NEXT_PUBLIC_GAMES_ON_HUB` | games served under the hub in this environment, e.g. `f1,playoffs` |
 
 Locally: hub on `:3000`, ampf1 on `:3001`, playoff-fantasy on `:3002`, all on dev databases.
 
@@ -56,5 +57,8 @@ env: { NEXT_PUBLIC_BASE_PATH: '/f1' },   // same value as basePath
 ```
 
 **Releasing:** commit, then `git tag v0.2.0 && git push --tags`; games pick it up by bumping the tag.
-Flip a game's `onHub` to `true` in a release once it's served under the hub. The hub itself always
-uses the repo's current `src/` (`file:..`).
+The hub itself always uses the repo's current `src/` (`file:..`).
+
+**Which games are on the hub** is per environment, not code: every app (hub and games) sets
+`NEXT_PUBLIC_GAMES_ON_HUB`, e.g. `f1,playoffs`, in each Vercel environment and `.env.local`. Listed games
+link to their hub path; the rest link to their own address.

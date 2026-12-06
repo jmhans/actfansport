@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { GAMES, gameHref, type Game } from '@actfan/shared/games';
+import { GAMES, gameHref, isOnHub, type Game } from '@actfan/shared/games';
 import { HUB_SUMMARY_PATH, type HubSummary } from '@actfan/shared/contracts';
 
 type CardState = { status: 'loading' } | { status: 'ok'; summary: HubSummary } | { status: 'unavailable' };
@@ -10,11 +10,11 @@ type CardState = { status: 'loading' } | { status: 'ok'; summary: HubSummary } |
 // fetches. Games not on the hub yet just get a link card.
 export default function MyGames() {
   const [cards, setCards] = useState<Record<string, CardState>>(() =>
-    Object.fromEntries(GAMES.filter((g) => g.onHub).map((g) => [g.id, { status: 'loading' } as CardState])),
+    Object.fromEntries(GAMES.filter(isOnHub).map((g) => [g.id, { status: 'loading' } as CardState])),
   );
 
   useEffect(() => {
-    for (const game of GAMES.filter((g) => g.onHub)) {
+    for (const game of GAMES.filter(isOnHub)) {
       fetch(`${game.path}${HUB_SUMMARY_PATH}`)
         .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
         .then((summary: HubSummary) => setCards((c) => ({ ...c, [game.id]: { status: 'ok', summary } })))
@@ -43,7 +43,7 @@ function GameCard({ game, state }: { game: Game; state?: CardState }) {
         {game.name}
       </a>
       <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-        {!game.onHub && <p>Open the game to see your entries.</p>}
+        {!isOnHub(game) && <p>Open the game to see your entries.</p>}
         {state?.status === 'loading' && <p>Loading…</p>}
         {state?.status === 'unavailable' && <p>Couldn&apos;t load your summary right now.</p>}
         {state?.status === 'ok' &&
