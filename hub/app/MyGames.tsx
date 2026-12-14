@@ -1,16 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { GAMES, gameHref, isOnHub, type Game } from '@actfan/shared/games';
+import { GAMES, isOnHub, type Game } from '@actfan/shared/games';
 import { HUB_SUMMARY_PATH, type HubSummary } from '@actfan/shared/contracts';
+import { THEME } from '@actfan/shared/theme';
 
 type CardState = { status: 'loading' } | { status: 'ok'; summary: HubSummary } | { status: 'unavailable' };
 
-// Games on the hub are same-origin, so the browser sends the shared session cookie with these
-// fetches. Games not on the hub yet just get a link card.
+// Each game's own database knows who plays it, so participation comes from its summary endpoint:
+// a card is shown only when the game returns at least one entry for this user. Games on the hub
+// are same-origin, so the browser sends the shared session cookie with these fetches. Games not on
+// the hub yet can't be asked (different origin, no shared cookie), so they get no card.
 export default function MyGames() {
+  const hubGames = GAMES.filter(isOnHub);
   const [cards, setCards] = useState<Record<string, CardState>>(() =>
-    Object.fromEntries(GAMES.filter(isOnHub).map((g) => [g.id, { status: 'loading' } as CardState])),
+    Object.fromEntries(hubGames.map((g) => [g.id, { status: 'loading' } as CardState])),
   );
 
   useEffect(() => {
@@ -22,46 +26,55 @@ export default function MyGames() {
     }
   }, []);
 
+  const states = hubGames.map((game) => ({ game, state: cards[game.id] }));
+  const playing = states.filter(
+    (s): s is { game: Game; state: { status: 'ok'; summary: HubSummary } } =>
+      s.state?.status === 'ok' && s.state.summary.entries.length > 0,
+  );
+  const loading = states.some((s) => s.state?.status === 'loading');
+  const unavailable = states.filter((s) => s.state?.status === 'unavailable').map((s) => s.game.name);
+
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
-      {GAMES.map((game) => (
-        <li key={game.id}>
-          <GameCard game={game} state={cards[game.id]} />
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-4">
+      {playing.length > 0 && (
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {playing.map(({ game, state }) => (
+            <li key={game.id}>
+              <GameCard game={game} summary={state.summary} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {loading && <p className="text-sm text-gray-500">Loading your games…</p>}
+      {!loading && playing.length === 0 && unavailable.length === 0 && (
+        <p className="text-gray-600">You&apos;re not in any games yet.</p>
+      )}
+      {unavailable.length > 0 && (
+        <p className="text-sm text-gray-500">Couldn&apos;t reach {unavailable.join(', ')} right now.</p>
+      )}
+    </div>
   );
 }
 
-function GameCard({ game, state }: { game: Game; state?: CardState }) {
+function GameCard({ game, summary }: { game: Game; summary: HubSummary }) {
   return (
     <div
-      className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900"
-      style={{ borderTop: `4px solid ${game.accent}` }}
+      className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+      style={{ borderTop: `4px solid ${THEME.navy}` }}
     >
-      <a href={gameHref(game)} className="text-lg font-semibold hover:underline">
+      <a href={game.path} className="text-lg font-semibold hover:underline" style={{ color: THEME.navy }}>
         {game.name}
       </a>
-      <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-        {!isOnHub(game) && <p>Open the game to see your entries.</p>}
-        {state?.status === 'loading' && <p>Loading…</p>}
-        {state?.status === 'unavailable' && <p>Couldn&apos;t load your summary right now.</p>}
-        {state?.status === 'ok' &&
-          (state.summary.entries.length === 0 ? (
-            <p>You&apos;re not playing this one.</p>
-          ) : (
-            <ul className="space-y-1">
-              {state.summary.entries.map((e) => (
-                <li key={e.href}>
-                  <a href={`${game.path}${e.href}`} className="font-medium text-gray-900 hover:underline dark:text-gray-100">
-                    {e.name}
-                  </a>
-                  <span> · {e.headline}</span>
-                </li>
-              ))}
-            </ul>
-          ))}
-      </div>
+      <ul className="mt-2 space-y-1 text-sm text-gray-600">
+        {summary.entries.map((e) => (
+          <li key={e.href}>
+            <a href={`${game.path}${e.href}`} className="font-medium text-gray-900 hover:underline">
+              {e.name}
+            </a>
+            <span> · {e.headline}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

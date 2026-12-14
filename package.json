@@ -1,6 +1,6 @@
 {
   "name": "@actfan/shared",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Shared auth, game registry, header, and hub contracts for the actfansports games",
   "files": ["src", "README.md"],
@@ -10,7 +10,8 @@
     "./paths": "./src/paths.ts",
     "./auth": "./src/auth.ts",
     "./header": "./src/header.tsx",
-    "./contracts": "./src/contracts.ts"
+    "./contracts": "./src/contracts.ts",
+    "./theme": "./src/theme.ts"
   },
   "peerDependencies": {
     "@auth0/nextjs-auth0": "^4.14.0",

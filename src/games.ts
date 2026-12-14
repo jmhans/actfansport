@@ -12,7 +12,6 @@ export interface Game {
   legacyUrl: string;           // its own Vercel address
   roleNamespace: string;       // claim namespace the Auth0 Action writes this game's roles under
   adminRoles: string[];
-  accent: string;              // header/dashboard accent colour
 }
 
 export const GAMES: Game[] = [
@@ -23,7 +22,6 @@ export const GAMES: Game[] = [
     legacyUrl: 'https://fantasyplayofffootball.vercel.app',
     roleNamespace: 'https://fantasyplayofffootball.vercel.app',
     adminRoles: ['fpf_admin'],
-    accent: '#16a34a',
   },
   {
     id: 'f1',
@@ -33,7 +31,6 @@ export const GAMES: Game[] = [
     // ampf1 shares playoff-fantasy's namespace; its admins are told apart by role name.
     roleNamespace: 'https://fantasyplayofffootball.vercel.app',
     adminRoles: ['ampf1_admin'],
-    accent: '#dc2626',
   },
   {
     id: 'pickem',
@@ -42,7 +39,6 @@ export const GAMES: Game[] = [
     legacyUrl: 'https://amp-pickem.vercel.app',
     roleNamespace: 'https://amp-pickem.vercel.app',
     adminRoles: ['pickem_admin'],
-    accent: '#2563eb',
   },
 ];
 

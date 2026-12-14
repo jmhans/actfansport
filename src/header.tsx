@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { GAMES, gameHref, type GameId } from './games';
 import { LOGOUT_HREF, loginHref } from './paths';
+import { THEME } from './theme';
 
 // Thin site-wide bar above each app's own header: home, game switcher, login/logout. Inline
 // styles on purpose — Tailwind (v4) doesn't scan node_modules, so classes here wouldn't exist.
@@ -15,16 +16,16 @@ export interface ActfanHeaderProps {
 
 const bar: CSSProperties = {
   display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
-  padding: '8px 16px', background: '#111827', color: '#f9fafb',
+  padding: '10px 16px', background: THEME.navy, color: THEME.onNavy,
   font: '500 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif',
 };
-const link: CSSProperties = { color: '#d1d5db', textDecoration: 'none' };
+const link: CSSProperties = { color: THEME.onNavyMuted, textDecoration: 'none' };
 
 export function ActfanHeader({ game, user, returnTo = '/' }: ActfanHeaderProps) {
   return (
-    <nav aria-label="actfansports" style={bar}>
-      <a href="/" style={{ ...link, color: '#fff', fontWeight: 800, letterSpacing: 0.3 }}>
-        actfansports
+    <nav aria-label="Actuarial Fantasy Sports" style={bar}>
+      <a href="/" style={{ ...link, color: THEME.onNavy, fontWeight: 800, fontSize: 16, letterSpacing: 0.3 }}>
+        Actuarial Fantasy Sports
       </a>
       <span style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
         {GAMES.map((g) => {
@@ -36,8 +37,8 @@ export function ActfanHeader({ game, user, returnTo = '/' }: ActfanHeaderProps) 
               aria-current={current ? 'page' : undefined}
               style={{
                 ...link,
-                color: current ? '#fff' : link.color,
-                borderBottom: `2px solid ${current ? g.accent : 'transparent'}`,
+                color: current ? THEME.onNavy : link.color,
+                borderBottom: `2px solid ${current ? THEME.onNavy : 'transparent'}`,
                 paddingBottom: 2,
               }}
             >
@@ -49,7 +50,7 @@ export function ActfanHeader({ game, user, returnTo = '/' }: ActfanHeaderProps) 
       <span style={{ marginLeft: 'auto' }}>
         {user ? (
           <>
-            <span style={{ color: '#9ca3af', marginRight: 12 }}>{user.name ?? user.nickname}</span>
+            <span style={{ color: THEME.onNavyMuted, marginRight: 12 }}>{user.name ?? user.nickname}</span>
             <a href={LOGOUT_HREF} style={link}>Log out</a>
           </>
         ) : (
