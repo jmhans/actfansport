@@ -23,7 +23,7 @@ export const GAMES: Game[] = [
     legacyUrl: 'https://fantasyplayofffootball.vercel.app',
     roleNamespace: 'https://fantasyplayofffootball.vercel.app',
     adminRoles: ['fpf_admin'],
-    commissioners: [],
+    commissioners: ['John Bullock'],
   },
   {
     id: 'f1',
@@ -33,7 +33,7 @@ export const GAMES: Game[] = [
     // ampf1 shares playoff-fantasy's namespace; its admins are told apart by role name.
     roleNamespace: 'https://fantasyplayofffootball.vercel.app',
     adminRoles: ['ampf1_admin'],
-    commissioners: [],
+    commissioners: ['Lucas Honold', 'Rachel Theis'],
   },
   {
     id: 'pickem',
@@ -42,7 +42,7 @@ export const GAMES: Game[] = [
     legacyUrl: 'https://amp-pickem.vercel.app',
     roleNamespace: 'https://amp-pickem.vercel.app',
     adminRoles: ['pickem_admin'],
-    commissioners: [],
+    commissioners: ['Michael Shoup'],
   },
 ];
 
