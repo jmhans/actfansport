@@ -1,6 +1,6 @@
 {
   "name": "@actfan/shared",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Shared auth, game registry, header, and hub contracts for the actfansports games",
   "files": ["src", "README.md"],

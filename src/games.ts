@@ -20,7 +20,7 @@ export const GAMES: Game[] = [
     id: 'playoffs',
     name: 'Playoff Fantasy',
     path: '/playoffs',
-    legacyUrl: 'https://fantasyplayofffootball.vercel.app',
+    legacyUrl: 'https://amp-playoff-fantasy.vercel.app',
     roleNamespace: 'https://fantasyplayofffootball.vercel.app',
     adminRoles: ['fpf_admin'],
     commissioners: ['John Bullock'],
