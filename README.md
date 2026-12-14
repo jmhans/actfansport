@@ -42,6 +42,7 @@ Locally: hub on `:3000`, ampf1 on `:3001`, playoff-fantasy on `:3002`, all on de
 | `@actfan/shared/paths` | `withBasePath`, `loginHref`, `loginUrl`, `LOGOUT_HREF`: paths that work under a game's basePath |
 | `@actfan/shared/games` | `GAMES`: every game, its path, legacy address, roles, and whether it's on the hub yet |
 | `@actfan/shared/header` | `<ActfanHeader>`: the site-wide bar with the game switcher |
+| `@actfan/shared/game-bar` | `<GameBar>`: a game's own slim nav strip under the site header (title, page links; no login) |
 | `@actfan/shared/contracts` | `HubSummary`: what each game's `/api/hub/summary` returns for "My games" |
 | `@actfan/shared/theme` | `THEME`: the site colours (navy `#063d76`), shared by the hub and the header |
 
