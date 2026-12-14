@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+/* Site colours, light and dark. Follows the device/browser setting (prefers-color-scheme).
+   Dark mode is deep navy rather than black, so it sits with the #063d76 header. */
+:root {
+  color-scheme: light dark;
+  --page: #f3f6fa;
+  --card: #ffffff;
+  --card-border: #dbe3ec;
+  --ink: #0f1c2e;
+  --muted: #4b5b70;
+  --accent: #063d76;       /* card highlights and game names */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #08172b;
+    --card: #0f2440;
+    --card-border: #1c3a60;
+    --ink: #e8eef6;
+    --muted: #a3b4c8;
+    --accent: #6ea8e6;     /* #063d76 would vanish on a dark card, so a lighter blue */
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-brand: #063d76;
+}
